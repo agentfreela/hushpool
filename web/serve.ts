@@ -7,6 +7,7 @@ const root = fileURLToPath(new URL("../dist", import.meta.url));
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
   ".wasm": "application/wasm", ".svg": "image/svg+xml", ".json": "application/json", ".woff": "font/woff", ".png": "image/png",
+  ".jpg": "image/jpeg", ".vtt": "text/vtt; charset=utf-8",
 };
 const port = Number(process.argv[2] ?? 5173);
 

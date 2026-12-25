@@ -5,6 +5,7 @@
 Hushpool launches a token on BNB Chain without showing anyone's hand. People send encrypted bids, and the contract finds one fair price without opening any of them. Every dollar raised goes straight into the trading pool with the other half of the supply, so trading opens at the price the winners paid.
 
 - **Try it** at [hushpool.wyyagency.workers.dev](https://hushpool.wyyagency.workers.dev). It runs on BNB testnet with free test money. You need no wallet and no coins, and a bid takes about half a minute.
+- **Watch the demo** at [hushpool.wyyagency.workers.dev/demo](https://hushpool.wyyagency.workers.dev/demo). It is one auction from start to finish, in a little over two minutes, with captions.
 - **Read the design** in [How the secrecy works](docs/privacy.md) and [The path to OpenFour and Four.meme](docs/openfour.md).
 
 ![One auction, as the bidder sees it and as the public sees it](docs/images/views.png)
@@ -57,7 +58,7 @@ An auction decrypts one number in its whole life. It has no owner, no pause and 
 - With one or two bidders the total can give a bid away. The page warns while there are fewer than three.
 - Turning dollars into confidential dollars is a public deposit, and so is taking tokens out to trade.
 - A bid is final. There is no cancel button, because cancelling would say something about the bid.
-- Zama's key network must be up for the price to come out. If it is slow, the auction waits and nothing is lost. Seven days after the end, anyone can open full refunds.
+- Zama's key network must be up for the price to come out. On testnet we have seen the total come back in 15 seconds and also in 12 minutes. While it is slow the auction waits and nothing is lost. Seven days after the end, anyone can open full refunds.
 
 [How the secrecy works](docs/privacy.md) has the full list, with what an outsider can still work out and what you have to trust.
 
@@ -93,10 +94,28 @@ This runs in the test suite, against the real OpenFour contracts on a copy of BN
 | Encryption, sealed arithmetic and decryption | Real, on Zama's testnet network |
 | Auctions, tokens and pools launched through Flap | Real, on BNB testnet |
 | Dollars | Test money. Anyone can mint it, and it has no value |
-| The three sample bidders in the first auctions | Ours, made by the scripts in this repository |
+| The sample bidders in the first auctions | Ours, made by the scripts in this repository |
 | Gas for visitors | A gift of test BNB from our server, with a daily limit |
 | Launch through OpenFour | Simulated on a local copy of BNB testnet, with the real OpenFour contracts |
 | Tests in `npm test` | Local, with stand-ins for Flap and for the encryption network |
+
+## A whole auction you can check
+
+[Glow](https://hushpool.wyyagency.workers.dev/#/auction/0x415B7f14116bDecA86bfca5413c322E8CdD20c27) went from the first bid to the open pool on BNB testnet. It took five bids, all of them ours, and the fifth is the one in the film. They raised $8,000 at $0.016 a token.
+
+| Step | Transaction | Gas |
+|---|---|---|
+| Open the auction | [0xafadbb2f…4fce8a](https://testnet.bscscan.com/tx/0xafadbb2fcef73256c773e3200c17e8e59741390174d4bd493b95bb86b34fce8a) | 479,798 |
+| Place the fifth bid | [0xc9394110…5474f8](https://testnet.bscscan.com/tx/0xc93941109a1a6e2c554e172df5f7977d8b769294cddec38c7f743c1dfc5474f8) | 2,520,248 |
+| Add up the sealed bids | [0x291c2024…bc6309](https://testnet.bscscan.com/tx/0x291c2024137120ed718818084a880aaced0b7e80b70d089ca07c55833dbc6309) | 782,988 |
+| Write the price | [0x062cd4f8…5edd80](https://testnet.bscscan.com/tx/0x062cd4f8ceb2c0b26b650f37862fa6d4eda4356dbf0655999fc4c15f9b5edd80) | 2,748,196 |
+| Create the token and open the pool | [0x8a3f3358…56eca2](https://testnet.bscscan.com/tx/0x8a3f335880a717cd49482271551f30f69010c794f38b93e166c6ff994756eca2) | 7,271,266 |
+| Pay the fifth bid, which won | [0xfba61668…0ce75b](https://testnet.bscscan.com/tx/0xfba61668867538fcc3167ddd638642d6428c4aa4a4f0c7b2023f8d17c60ce75b) | 1,190,938 |
+| Pay the fourth bid, which lost | [0x86f1f182…e159c5](https://testnet.bscscan.com/tx/0x86f1f182555a67928a13bf070561ed4ba54015278dd3727b867cba577fe159c5) | 1,190,938 |
+
+The last two rows show the secrecy at work. One bid won and the other lost, yet both payments cost the same gas and leave the same 49 events, so the chain does not say which is which.
+
+[Moth](https://hushpool.wyyagency.workers.dev/#/auction/0x2D887926AB408c74cbf30d0308a34aA06fb378F6) went the same way before it, with three bids and a price of $0.012. [Lamp](https://hushpool.wyyagency.workers.dev/#/auction/0xFFC8891162eC050d47284572ae80C27EC2138331) is open for your own bid until late January.
 
 ## Run it yourself
 
@@ -142,11 +161,11 @@ echo $KEY | node scripts/settle.ts 0xYourAuction
 | Open an auction | 0.5 million | none |
 | Place a bid | 2.5 million | 5.8 million |
 | Add up the bids | 0.8 million | 5.8 million |
-| Write the price | 2.4 million | 8.8 million |
-| Launch and open the pool | 6.9 million | 0.2 million |
+| Write the price | 2.7 million | 8.8 million |
+| Launch and open the pool | 7.3 million | 0.2 million |
 | Pay one bid | 1.2 million | 4.8 million |
 
-At the 0.05 gwei we pay on testnet, a bid costs 0.000126 BNB. Nothing in the contract loops over the bids, so the eighth bid costs the same as the second, and so would the millionth.
+At the 0.1 gwei we pay on testnet, a bid costs 0.00025 BNB. Nothing in the contract loops over the bids, so the eighth bid costs the same as the second, and so would the millionth.
 
 On mainnet Zama also charges for each encrypted input it checks and each value it decrypts. Its [litepaper](https://docs.zama.org/protocol/zama-protocol-litepaper) lists from $0.005 to $0.50 per input and from $0.001 to $0.10 per decryption, depending on volume. Hushpool keeps both counts low. A bid is one input, and a whole auction needs two public decryptions however many people take part.
 

@@ -18,6 +18,17 @@ import { FLAP_TOKEN, type Deployment } from "./network.ts";
 import { findSalt } from "./salt.ts";
 
 export const PHASE = { Bidding: 0, Revealing: 1, Funding: 2, Trading: 3, Refunding: 4 } as const;
+export const GAS = {
+  bid: 3_300_000n,
+  close: 850_000n,
+  reveal: 2_900_000n,
+  launch: 8_000_000n,
+  claim: 1_300_000n,
+  takeOut: 900_000n,
+  share: 150_000n,
+};
+export const gasToSettle = (phase: number) =>
+  [GAS.close, GAS.reveal, GAS.launch].slice(phase).reduce((sum, gas) => sum + gas, 0n);
 
 export type Fhevm = ReturnType<typeof createFhevmClient>;
 export type Reader = { publicClient: PublicClient; fhevm: Fhevm; deployment: Deployment };

@@ -49,7 +49,7 @@ function route() {
 
 fill(
   app,
-  h("header", { class: "top" }, logo(), h("nav", {}, h("a", { href: "#/" }, "Auctions"), h("a", { href: "#/start" }, "Start one")), h("span", { class: "net" }, "BNB testnet"), chip),
+  h("header", { class: "top" }, logo(), h("nav", {}, h("a", { href: "#/" }, "Auctions"), h("a", { href: "#/start" }, "Start one"), h("a", { href: "/demo" }, "Demo")), h("span", { class: "net" }, "BNB testnet"), chip),
   outlet,
   h("footer", { class: "foot" },
     h("p", {}, "Test money only. Nothing here has real value."),

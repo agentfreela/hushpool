@@ -7,7 +7,7 @@ export const PEOPLE = [
   { dollars: 2_500n, level: 3 },
   { dollars: 3_000n, level: 1 },
 ];
-const POCKET = parseEther("0.00022");
+const POCKET = parseEther("0.0004");
 
 const key = readKey();
 export const owner = sessionOf(key);

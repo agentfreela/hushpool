@@ -1,9 +1,11 @@
 import { isAddress, type Address, type Hex } from "viem";
 import {
+  GAS,
   PHASE,
   claim,
   drip,
   encryptBid,
+  gasToSettle,
   openReader,
   overview,
   readBids,
@@ -25,7 +27,6 @@ type Bid = Awaited<ReturnType<typeof readBids>>[number];
 type Mine = Bid & { money?: bigint; level?: number; tokens?: bigint; back?: bigint };
 
 const DRIP = 10_000_000_000n;
-const GAS = { bid: 3_300_000n, settle: 10_800_000n, claim: 1_300_000n, takeOut: 900_000n, share: 150_000n };
 const SETTLE_STEPS: Step[] = ["close", "decryptPrice", "reveal", "decryptRaise", "launch"];
 
 const snapshot = (value: unknown) => JSON.stringify(value, (_, v) => (typeof v === "bigint" ? String(v) : v));
@@ -171,7 +172,7 @@ export function auctionView(address: Address, sharedBid?: bigint) {
       ["Adding up the sealed bids", "Decrypting one number, the total", "Writing the price on the chain", "Unlocking the money raised", "Opening the pool"],
       async (at) => {
         const { session } = wallet() ?? useThrowaway();
-        await ensureGas(GAS.settle);
+        await ensureGas(gasToSettle(o!.phase));
         await settle(session, address, (step) => at(SETTLE_STEPS.indexOf(step)));
       },
     );
@@ -284,7 +285,7 @@ export function auctionView(address: Address, sharedBid?: bigint) {
 
   function verdict(bid: Mine) {
     if (bid.money === undefined || bid.level === undefined) return "Your bid is still sealed.";
-    if (o!.phase === PHASE.Refunding) return `Your ${usd(bid.money)} comes back in full.`;
+    if (o!.phase === PHASE.Refunding) return bid.claimed ? `All ${usd(bid.money)} came back.` : `Your ${usd(bid.money)} comes back in full.`;
     if (bid.claimed && bid.tokens !== undefined && bid.back !== undefined) {
       if (bid.tokens === 0n) return `You asked for ${priceAt(bid.level)} or less, so all ${usd(bid.back)} came back.`;
       return `You got ${amount(bid.tokens)} ${o!.symbol}${bid.back > 10_000n ? ` and ${usd(bid.back)} back` : ""}.`;
@@ -309,7 +310,7 @@ export function auctionView(address: Address, sharedBid?: bigint) {
       due.length > 0 && h("button", { class: "go", type: "button", onclick: () => collect(due) }, traded ? "Collect" : "Get my money back"),
       due.length === 0 && tokens > 0n && h("button", { class: "go", type: "button", onclick: withdraw }, "Take my tokens out to trade"),
       due.length === 0 && tokens > 0n && h("p", { class: "fine" }, "They are sealed until you do. Taking them out shows the amount to everyone."),
-      traded && h("a", { class: "more", href: `https://testnet.flap.sh/bnb-testnet/${o!.token}`, target: "_blank", rel: "noopener" }, `See ${o!.symbol} on Flap`, icon("out")),
+      traded && h("a", { class: "more", href: `${EXPLORER_URL}/token/${o!.token}`, target: "_blank", rel: "noopener" }, `See ${o!.symbol} on BscScan`, icon("out")),
     );
   }
 

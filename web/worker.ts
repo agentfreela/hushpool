@@ -2,15 +2,17 @@ import { createPublicClient, createWalletClient, fallback, http, isAddress, type
 import { privateKeyToAccount } from "viem/accounts";
 import { bscTestnet } from "viem/chains";
 import { GAS_PRICE, RPC_URLS } from "../shared/network.ts";
+import { serveFilm, type Film } from "./film.ts";
 
 type Statement = { bind(...values: unknown[]): Statement; first<T>(): Promise<T | null>; run(): Promise<unknown> };
 type Env = {
-  ASSETS: { fetch(request: Request): Promise<Response> };
+  ASSETS: { fetch(request: Request | URL): Promise<Response> };
   DB: { prepare(sql: string): Statement };
   GAS_KEY: Hex;
+  FILM?: Film;
 };
 
-export const MOST_AT_ONCE = 11_000_000;
+export const MOST_AT_ONCE = 12_000_000;
 export const DAILY_GAS = 24_000_000;
 const TRANSFER_GAS = 21_000n;
 
@@ -61,6 +63,7 @@ export default {
         return say(502, "The test gas did not arrive. Try again in a moment.");
       });
     }
+    if (pathname === "/demo.mp4" && env.FILM) return serveFilm(request, env.ASSETS, env.FILM);
     return env.ASSETS.fetch(request);
   },
 };
