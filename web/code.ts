@@ -20,7 +20,7 @@ const TOKENS = new RegExp(
   ].join("|"),
   "g",
 );
-const KINDS = ["note", "text", "digit", "word"];
+const KINDS = ["remark", "text", "digit", "word"];
 
 const escape = (text: string) =>
   text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -121,7 +121,7 @@ const page = (file: string, body: string) => `<!doctype html>
     <div id="app">
       <header class="top"><a class="home" href="/">Hushpool</a><nav><a href="/">Open the app</a><a href="/code/">Read me</a></nav><a class="small" href="/hushpool.zip">Download</a></header>
       <main class="source">
-        <aside><p>git clone <wbr />https://hushpool.wyyagency.workers.dev/<wbr />hushpool.git</p><details open><summary>Files</summary>${branch(tree, file)}</details></aside>
+        <aside><p>git clone https://<wbr />hushpool.wyyagency.<wbr />workers.dev/<wbr />hushpool.git</p><details open><summary>Files</summary>${branch(tree, file)}</details><script>if (innerWidth < 861) document.querySelector("aside details").open = false;</script></aside>
         <article>${body}</article>
       </main>
     </div>
