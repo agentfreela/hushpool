@@ -1,0 +1,9 @@
+node_modules/
+artifacts/
+cache/
+dist/
+dist-worker/
+.env*
+*.log
+.DS_Store
+types/

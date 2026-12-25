@@ -1,0 +1,11 @@
+{
+  "chainId": 97,
+  "startBlock": 150424392,
+  "contracts": {
+    "portal": "0x000042108465206185A077Edc3F3fd2b49060000",
+    "payment": "0x847c37162194ae14926dc326222e8d3fbebe8cd0",
+    "deployer": "0x0ef3b1184720489ccc2291d8dc9aff39b45ebc45",
+    "factory": "0x39450bdc56ae359f1ed34f1a87a9ed46f512ce0b",
+    "faucet": "0xce4bc5a57e3b200ed05ede94e9526aa70216d6ac"
+  }
+}

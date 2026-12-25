@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public address of the Flap token template on BNB testnet"
+regexes = ['''0x7777c57ff7dc441c1715b2e36fa581c48B782222''']

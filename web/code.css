@@ -1,0 +1,39 @@
+.home { font-weight: 900; font-size: 29px; letter-spacing: -0.045em; text-decoration: none; }
+.top > .small { margin-left: auto; text-decoration: none; }
+.source { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 44px; align-items: start; margin-top: 20px; }
+.source aside { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; font-size: 16px; }
+.source aside p { padding: 12px 14px 9px; font: 500 14px/1.45 "Overpass Mono", monospace; background: var(--aqua); border-radius: 10px; }
+.source aside > details { margin-top: 18px; }
+.source summary { cursor: pointer; font-weight: 750; }
+.source ul { list-style: none; }
+.source aside ul { margin-left: 4px; padding-left: 12px; border-left: 2px solid var(--line); }
+.source aside > details > ul { margin-left: 0; padding-left: 0; border-left: 0; }
+.source aside a { display: block; padding: 2px 8px 0; border-radius: 6px; text-decoration: none; overflow-wrap: anywhere; }
+.source aside a:hover { background: var(--aqua); }
+.source aside a[aria-current] { background: var(--yours); font-weight: 750; }
+.path { font: 700 22px "Overpass Mono", monospace; letter-spacing: 0; overflow-wrap: anywhere; }
+.listing, .prose pre { margin: 18px 0 0; padding: 18px 20px; overflow-x: auto; font: 450 14.5px/1.55 "Overpass Mono", monospace; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--round); }
+.listing code, .prose pre code { font: inherit; }
+.listing { counter-reset: line; padding-left: 0; }
+.listing span { display: block; }
+.listing span::before { content: counter(line); counter-increment: line; display: inline-block; width: 58px; padding-right: 18px; text-align: right; color: #8ba0a9; user-select: none; }
+.listing b { font-weight: inherit; }
+.listing .note { color: #5b7580; }
+.listing .text { color: #0a6f85; }
+.listing .digit { color: #b0300f; }
+.listing .word { font-weight: 700; }
+.prose { max-width: 780px; }
+.prose > * + * { margin-top: 18px; }
+.prose h1 { font-size: 46px; }
+.prose h2 { margin-top: 52px; font-size: 30px; }
+.prose h3 { margin-top: 34px; font-size: 22px; font-weight: 800; }
+.prose ul { padding-left: 22px; list-style: disc; }
+.prose ol { padding-left: 24px; }
+.prose li + li { margin-top: 8px; }
+.prose img { display: block; max-width: 100%; border: 2px solid var(--ink); border-radius: var(--round); }
+.prose td, .prose th { font-size: 16px; vertical-align: top; }
+.prose td code { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .source { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .source aside { position: static; max-height: none; }
+}
