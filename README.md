@@ -1,5 +1,7 @@
 # Hushpool
 
+[![test](https://github.com/agentfreela/hushpool/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/agentfreela/hushpool/actions/workflows/test.yml)
+
 **Sealed bids. One price. Open pool.**
 
 Hushpool launches a token on BNB Chain without showing anyone's hand. People send encrypted bids, and the contract finds one fair price without opening any of them. Every dollar raised goes straight into the trading pool with the other half of the supply, so trading opens at the price the winners paid.
@@ -185,7 +187,7 @@ On mainnet Zama also charges for each encrypted input it checks and each value i
 
 ## Who made it
 
-[wyy agency](https://wyy.com.br), a studio that does design, web and software. Everything in this repository was written in December 2026 for the BNB Privacy Hackathon, on top of the open source below.
+[wyy agency](https://wyy.com.br), which does design, web and software. Everything in this repository was written in December 2026 for the BNB Privacy Hackathon, on top of the open source below.
 
 | Used | For | License |
 |---|---|---|
